@@ -137,23 +137,46 @@ def contact_ajax(request):
     })
 
 
+def about_view(request):
+    profile = get_base_profile()
+    educations = Education.objects.all()
+    skills = Skill.objects.all()
+    achievements = Achievement.objects.all()
+    featured_projects = Project.objects.filter(is_featured=True)[:3]
+
+    context = {
+        'profile': profile,
+        'educations': educations,
+        'skills': skills,
+        'achievements': achievements,
+        'featured_projects': featured_projects,
+    }
+    return render(request, 'portfolio/about.html', context)
+
+
+def contact_view(request):
+    profile = get_base_profile()
+
+    context = {
+        'profile': profile,
+    }
+    return render(request, 'portfolio/contact.html', context)
+
+
 def sitemap_xml(request):
     host = request.get_host()
     scheme = request.scheme
-    # Use canonical production host if on production domain or request host
     canonical_base = f"{scheme}://{host}"
     if 'lalitchamadiya.dev' in host:
         canonical_base = "https://www.lalitchamadiya.dev"
 
     urls = [
         {'loc': f"{canonical_base}/", 'changefreq': 'daily', 'priority': '1.0'},
+        {'loc': f"{canonical_base}/about/", 'changefreq': 'weekly', 'priority': '0.90'},
+        {'loc': f"{canonical_base}/contact/", 'changefreq': 'weekly', 'priority': '0.80'},
         {'loc': f"{canonical_base}/articles/", 'changefreq': 'weekly', 'priority': '0.85'},
-        {'loc': f"{canonical_base}/#about", 'changefreq': 'weekly', 'priority': '0.85'},
-        {'loc': f"{canonical_base}/#skills", 'changefreq': 'weekly', 'priority': '0.85'},
-        {'loc': f"{canonical_base}/#projects", 'changefreq': 'weekly', 'priority': '0.90'},
-        {'loc': f"{canonical_base}/#education", 'changefreq': 'monthly', 'priority': '0.75'},
-        {'loc': f"{canonical_base}/#contact", 'changefreq': 'monthly', 'priority': '0.80'},
     ]
+
 
     for p in Project.objects.all():
         if p.slug:

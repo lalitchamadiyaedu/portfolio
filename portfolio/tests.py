@@ -50,6 +50,7 @@ class TechnicalSEOTestCase(TestCase):
     def test_homepage_seo_signals(self):
         response = self.client.get(reverse('portfolio:index'))
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "<title>Lalit Chamadiya | Python &amp; Django Developer</title>")
         self.assertContains(response, "Lalit Chamadiya")
         self.assertContains(response, "Python &amp; Django Developer")
         self.assertContains(response, "https://schema.org")
@@ -57,6 +58,19 @@ class TechnicalSEOTestCase(TestCase):
         self.assertContains(response, "WebSite")
         self.assertContains(response, self.project.get_absolute_url())
 
+    def test_about_page_seo(self):
+        response = self.client.get(reverse('portfolio:about'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "About Lalit Chamadiya | Python &amp; Django Developer")
+        self.assertContains(response, "About Lalit Chamadiya")
+        self.assertContains(response, "Official Website of Lalit Chamadiya")
+
+    def test_contact_page_seo(self):
+        response = self.client.get(reverse('portfolio:contact'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Contact Lalit Chamadiya | Python &amp; Django Developer")
+        self.assertContains(response, "Contact Lalit Chamadiya")
+        self.assertContains(response, "lalitchamadiya9@gmail.com")
 
     def test_project_detail_seo_and_schema(self):
         url = reverse('portfolio:project_detail', kwargs={'slug': self.project.slug})
@@ -81,8 +95,11 @@ class TechnicalSEOTestCase(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response['Content-Type'].startswith('application/xml'))
         self.assertContains(response, '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+        self.assertContains(response, '/about/')
+        self.assertContains(response, '/contact/')
         self.assertContains(response, '/projects/hostel-management-system/')
         self.assertContains(response, '/articles/building-hostel-management-system-django/')
+
 
 
     def test_dynamic_robots_txt(self):

@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Lalit Chamadiya | Python &amp; Django Developer</title>
+    <meta name="description" content="Get in touch with Lalit Chamadiya, Python and Django developer based in Gujarat, India. Contact for software projects, full-stack web development, and technical inquiries.">
+    <meta name="keywords" content="Lalit Chamadiya, Contact Lalit Chamadiya, Lalit Chamadiya email, Lalit Chamadiya developer contact, Python developer Gujarat">
+    <link rel="canonical" href="https://www.lalitchamadiya.dev/contact/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/favicon.svg' %}">
+    
+    <!-- Open Graph / Social Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact Lalit Chamadiya | Python &amp; Django Developer">
+    <meta property="og:description" content="Connect directly with Lalit Chamadiya for Python, Django, and full-stack software development projects.">
+    <meta property="og:url" content="https://www.lalitchamadiya.dev/contact/">
+    <meta property="og:image" content="https://www.lalitchamadiya.dev/static/portfolio/images/og-image.jpg">
+    <meta property="og:site_name" content="Lalit Chamadiya — Official Website">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+
+    <!-- JSON-LD Structured Data: Person & BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.lalitchamadiya.dev/#person",
+          "name": "Lalit Chamadiya",
+          "url": "https://www.lalitchamadiya.dev/",
+          "jobTitle": "Python & Django Developer",
+          "email": "mailto:lalitchamadiya9@gmail.com",
+          "telephone": "+919327431562",
+          "sameAs": [
+            "https://github.com/lalitchamadiya",
+            "https://www.linkedin.com/in/lalit-chamadiya-652310307/"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.lalitchamadiya.dev/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact Lalit Chamadiya",
+              "item": "https://www.lalitchamadiya.dev/contact/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'portfolio:index' %}" class="nav-logo">
+                <span class="logo-accent">Lalit</span> Chamadiya
+            </a>
+            <nav class="nav-menu">
+                <a href="{% url 'portfolio:index' %}" class="nav-link">Home</a>
+                <a href="{% url 'portfolio:about' %}" class="nav-link">About</a>
+                <a href="{% url 'portfolio:index' %}#projects" class="nav-link">Projects</a>
+                <a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a>
+                <a href="{% url 'portfolio:contact' %}" class="nav-link active btn-nav">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container section-padding">
+            <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+                <a href="{% url 'portfolio:index' %}">Home</a> &rsaquo;
+                <span>Contact Lalit Chamadiya</span>
+            </nav>
+
+            <article class="detail-card glass-panel" style="margin-top: 1.5rem;">
+                <div class="official-badge" style="display:inline-block; padding: 0.25rem 0.75rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 999px; color: #38bdf8; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">
+                    Official Contact Channel — Lalit Chamadiya
+                </div>
+
+                <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 1rem;">
+                    Contact <span class="gradient-text">Lalit Chamadiya</span>
+                </h1>
+
+                <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2rem;">
+                    Have a project proposal, technical inquiry, or software development question? Fill out the form below or connect directly via GitHub and LinkedIn.
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; color: #38bdf8; margin-bottom: 1rem;">Direct Contact Details</h2>
+                        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2.2; font-size: 1.05rem;">
+                            <li><strong>Name:</strong> Lalit Chamadiya</li>
+                            <li><strong>Role:</strong> Python &amp; Django Web Developer</li>
+                            <li><strong>Location:</strong> Junagadh, Gujarat, India</li>
+                            <li><strong>Email:</strong> <a href="mailto:{{ profile.email }}" style="color: #38bdf8;">{{ profile.email }}</a></li>
+                            <li><strong>Phone:</strong> <a href="tel:{{ profile.phone }}" style="color: #38bdf8;">{{ profile.phone }}</a></li>
+                        </ul>
+
+                        <h3 style="font-size: 1.25rem; color: #fff; margin-top: 2rem; margin-bottom: 0.75rem;">Official Profiles</h3>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="https://github.com/lalitchamadiya" target="_blank" rel="noopener" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.95rem;">
+                                GitHub: lalitchamadiya &rsaquo;
+                            </a>
+                            <a href="https://www.linkedin.com/in/lalit-chamadiya-652310307/" target="_blank" rel="noopener" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.95rem;">
+                                LinkedIn Profile &rsaquo;
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 style="font-size: 1.5rem; color: #38bdf8; margin-bottom: 1rem;">Send a Direct Message</h2>
+                        <form id="contact-form-page" action="{% url 'portfolio:contact_ajax' %}" method="POST" class="contact-form glass-panel" style="padding: 1.5rem;">
+                            {% csrf_token %}
+                            <div class="form-group" style="margin-bottom: 1rem;">
+                                <label for="page-name" style="display:block; margin-bottom: 0.4rem; color: var(--text-color);">Your Name *</label>
+                                <input type="text" id="page-name" name="name" required class="form-input" placeholder="e.g. John Doe" style="width: 100%; padding: 0.75rem; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1rem;">
+                                <label for="page-email" style="display:block; margin-bottom: 0.4rem; color: var(--text-color);">Your Email *</label>
+                                <input type="email" id="page-email" name="email" required class="form-input" placeholder="e.g. john@example.com" style="width: 100%; padding: 0.75rem; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1rem;">
+                                <label for="page-subject" style="display:block; margin-bottom: 0.4rem; color: var(--text-color);">Subject</label>
+                                <input type="text" id="page-subject" name="subject" class="form-input" placeholder="Project Inquiry / Hiring" style="width: 100%; padding: 0.75rem; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label for="page-message" style="display:block; margin-bottom: 0.4rem; color: var(--text-color);">Message *</label>
+                                <textarea id="page-message" name="message" rows="4" required class="form-input" placeholder="Write your message here..." style="width: 100%; padding: 0.75rem; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; padding: 0.75rem;">
+                                Send Message to Lalit Chamadiya
+                            </button>
+                            <div id="contact-status-msg" style="margin-top: 1rem; display: none;"></div>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 <strong>Lalit Chamadiya — Python &amp; Django Developer</strong> | Official Website</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+                <a href="{% url 'portfolio:index' %}" style="color: var(--text-muted);">Home</a> &bull;
+                <a href="{% url 'portfolio:about' %}" style="color: var(--text-muted);">About Lalit Chamadiya</a> &bull;
+                <a href="{% url 'portfolio:articles_index' %}" style="color: var(--text-muted);">Technical Articles</a> &bull;
+                <a href="{% url 'portfolio:contact' %}" style="color: var(--text-muted);">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    document.getElementById('contact-form-page').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = this;
+        const statusDiv = document.getElementById('contact-status-msg');
+        const formData = new FormData(form);
+        
+        statusDiv.style.display = 'block';
+        statusDiv.innerHTML = '<span style="color: #38bdf8;">Sending message...</span>';
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                statusDiv.innerHTML = '<span style="color: #4ade80;">' + data.message + '</span>';
+                form.reset();
+            } else {
+                statusDiv.innerHTML = '<span style="color: #f87171;">' + (data.error || 'Submission failed.') + '</span>';
+            }
+        })
+        .catch(err => {
+            statusDiv.innerHTML = '<span style="color: #f87171;">An error occurred while sending message. Please try again.</span>';
+        });
+    });
+    </script>
+</body>
+</html>

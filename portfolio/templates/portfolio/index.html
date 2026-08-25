@@ -4,16 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lalit Chamadiya | Python & Django Developer | AI & Web Developer</title>
+  <title>Lalit Chamadiya | Python &amp; Django Developer</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/images/favicon.svg' %}">
-  <link rel="alternate icon" href="{% static 'portfolio/images/favicon.svg' %}">
-  <link rel="apple-touch-icon" href="{% static 'portfolio/images/favicon.svg' %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/favicon.svg' %}">
   <meta name="theme-color" content="#07090e">
 
   <!-- Primary SEO Meta Tags -->
-  <meta name="description" content="Lalit Chamadiya is a Python & Django web developer in Gujarat, India specializing in scalable web systems, Django REST framework, MySQL, and AI/ML applications.">
+  <meta name="description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India. Explore his projects, skills, education, software development work, and portfolio.">
   <meta name="keywords" content="Lalit Chamadiya, Lalit Chamadiya developer, Lalit Chamadiya Python developer, Lalit Chamadiya Django developer, Python developer in Gujarat, Django developer in Gujarat, Python Django developer India, Full-stack Python developer, Django web developer, Hostel Management System Django, Library Management System Django">
   <meta name="author" content="Lalit Chamadiya">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -22,25 +20,25 @@
   <!-- Open Graph / Facebook / LinkedIn Meta Tags -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.lalitchamadiya.dev/">
-  <meta property="og:title" content="Lalit Chamadiya | Python & Django Developer | AI & Web Developer">
-  <meta property="og:description" content="Lalit Chamadiya is a Python & Django web developer in Gujarat, India specializing in scalable web systems, Django REST framework, MySQL, and AI/ML applications.">
-  <meta property="og:site_name" content="Lalit Chamadiya Portfolio">
+  <meta property="og:title" content="Lalit Chamadiya | Python &amp; Django Developer">
+  <meta property="og:description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India. Explore his projects, skills, education, software development work, and portfolio.">
+  <meta property="og:site_name" content="Lalit Chamadiya — Official Website">
   <meta property="og:locale" content="en_US">
   {% if profile.profile_image %}
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}">
   {% else %}
-    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/favicon.svg' %}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/favicon.svg' %}">
   {% endif %}
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.lalitchamadiya.dev/">
-  <meta name="twitter:title" content="Lalit Chamadiya | Python & Django Developer | AI & Web Developer">
-  <meta name="twitter:description" content="Lalit Chamadiya is a Python & Django web developer in Gujarat, India specializing in scalable web systems, Django REST framework, MySQL, and AI/ML applications.">
+  <meta name="twitter:title" content="Lalit Chamadiya | Python &amp; Django Developer">
+  <meta name="twitter:description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India. Explore his projects, skills, education, software development work, and portfolio.">
   {% if profile.profile_image %}
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}">
   {% else %}
-    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/favicon.svg' %}">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/favicon.svg' %}">
   {% endif %}
 
   <!-- JSON-LD Structured Data Schema Markup (Google Search Rich Results) -->
@@ -53,7 +51,7 @@
         "@id": "https://www.lalitchamadiya.dev/#person",
         "name": "Lalit Chamadiya",
         "jobTitle": "Python & Django Developer",
-        "description": "Motivated and detail-oriented MCA scholar and Python Django Developer in Gujarat, India. Specialized in web application architecture, database optimization, MySQL, and scalable software solutions.",
+        "description": "Lalit Chamadiya is a Python and Django developer from Gujarat, India, building modern web applications, software systems, and AI-driven projects.",
         "url": "https://www.lalitchamadiya.dev/",
         {% if profile.profile_image %}
         "image": "{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}",
@@ -76,24 +74,23 @@
         ],
         "knowsAbout": [
           "Python",
-          "Django Framework",
-          "Django REST Framework",
-          "Web Architecture",
-          "Database Optimization",
-          "MySQL",
-          "HTML5 / CSS3",
-          "JavaScript",
-          "Bootstrap",
-          "Software Engineering",
-          "AI/ML Development"
+          "Django",
+          "Web Development",
+          "Software Development",
+          "Artificial Intelligence",
+          "REST APIs",
+          "Database Development",
+          "Cybersecurity",
+          "Software Projects",
+          "MySQL"
         ]
       },
       {
         "@type": "WebSite",
         "@id": "https://www.lalitchamadiya.dev/#website",
         "url": "https://www.lalitchamadiya.dev/",
-        "name": "Lalit Chamadiya — Python & Django Developer",
-        "description": "Official developer portfolio and technical showcase of Lalit Chamadiya, Python and Django Web Developer in Gujarat, India.",
+        "name": "Lalit Chamadiya",
+        "description": "Official Website of Lalit Chamadiya — Python & Django Developer in Gujarat, India.",
         "publisher": {
           "@id": "https://www.lalitchamadiya.dev/#person"
         }
@@ -127,16 +124,16 @@
 
     <ul class="nav-links">
       <li><a href="#home" class="nav-link active">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="{% url 'portfolio:about' %}" class="nav-link">About</a></li>
       <li><a href="#skills" class="nav-link">Skills</a></li>
       <li><a href="#projects" class="nav-link">Projects</a></li>
       <li><a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a></li>
       <li><a href="#education" class="nav-link">Education</a></li>
       <li><a href="#achievements" class="nav-link">Achievements</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="{% url 'portfolio:contact' %}" class="nav-link">Contact</a></li>
     </ul>
 
-    <a href="#contact" class="nav-cta">Get In Touch</a>
+    <a href="{% url 'portfolio:contact' %}" class="nav-cta">Get In Touch</a>
   </nav>
 
   <!-- Main Content -->
@@ -147,28 +144,24 @@
         <div class="hero-grid">
           <div class="hero-content">
             <div class="hero-badge">
-              <i class="fas fa-circle"></i> Available for Full-Time & Project Opportunities in Gujarat & Remote
+              <i class="fas fa-certificate" style="color: var(--accent-cyan);"></i> Official Website of Lalit Chamadiya
             </div>
 
             <!-- Single Primary H1 -->
             <h1 class="hero-title">
-              Lalit Chamadiya — <span class="gradient-text">Python & Django Developer</span>
+              Lalit Chamadiya — <span class="gradient-text">Python &amp; Django Developer</span>
             </h1>
 
-            <h2 class="hero-subtitle">
-              Building Scalable <span class="typing-text">Django Web Systems & AI Solutions</span>
-            </h2>
-
-            <p class="hero-bio">
-              Detail-oriented MCA Scholar and Full-Stack Python Web Developer based in Gujarat, India. Dedicated to designing high-performance Django applications, optimized MySQL database architectures, clean RESTful APIs, and user-centric web platforms.
+            <p class="hero-bio" style="font-size: 1.2rem; line-height: 1.7; color: var(--text-color); font-weight: 500; margin-bottom: 1.5rem;">
+              Lalit Chamadiya is a Python and Django developer from Gujarat, India, building modern web applications, software systems, and AI-driven projects.
             </p>
 
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary">
-                <i class="fas fa-briefcase"></i> Explore Python Django Projects
+                <i class="fas fa-briefcase"></i> Explore Featured Projects
               </a>
-              <a href="#contact" class="btn btn-outline">
-                <i class="fas fa-paper-plane"></i> Contact Lalit Chamadiya
+              <a href="{% url 'portfolio:about' %}" class="btn btn-outline">
+                <i class="fas fa-user"></i> About Lalit Chamadiya
               </a>
               {% if profile.resume_file %}
                 <a href="{{ profile.resume_file.url }}" download class="btn btn-outline">
@@ -177,6 +170,7 @@
               {% endif %}
             </div>
           </div>
+
 
           <div class="hero-card-wrapper">
             <div class="glass-card hero-card">
@@ -545,8 +539,9 @@
           </a>
         </div>
         <p class="copyright">
-          &copy; 2026 Lalit Chamadiya. Python & Django Developer in Gujarat, India. All rights reserved.
+          &copy; 2026 <strong>Lalit Chamadiya — Python &amp; Django Developer</strong> | Official Website. All rights reserved.
         </p>
+
       </div>
     </div>
   </footer>

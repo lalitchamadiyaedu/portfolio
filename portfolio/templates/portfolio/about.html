@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Lalit Chamadiya | Python &amp; Django Developer</title>
+    <meta name="description" content="Learn more about Lalit Chamadiya, a Python and Django developer from Gujarat, India. Discover his background, MCA education, software development philosophy, and project portfolio.">
+    <meta name="keywords" content="Lalit Chamadiya, About Lalit Chamadiya, Lalit Chamadiya developer, Lalit Chamadiya Python developer, Lalit Chamadiya Django developer, Python developer Gujarat">
+    <link rel="canonical" href="https://www.lalitchamadiya.dev/about/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/favicon.svg' %}">
+    
+    <!-- Open Graph / Social Sharing Cards -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="About Lalit Chamadiya | Python &amp; Django Developer">
+    <meta property="og:description" content="Detailed professional profile and background of Lalit Chamadiya, Python and Django Developer based in Gujarat, India.">
+    <meta property="og:url" content="https://www.lalitchamadiya.dev/about/">
+    <meta property="og:image" content="https://www.lalitchamadiya.dev/static/portfolio/images/og-image.jpg">
+    <meta property="og:site_name" content="Lalit Chamadiya — Official Website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Lalit Chamadiya | Python &amp; Django Developer">
+    <meta name="twitter:description" content="Detailed professional profile and background of Lalit Chamadiya, Python and Django Developer based in Gujarat, India.">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+
+    <!-- JSON-LD Structured Data: Person & BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.lalitchamadiya.dev/#person",
+          "name": "Lalit Chamadiya",
+          "url": "https://www.lalitchamadiya.dev/",
+          "image": "https://www.lalitchamadiya.dev/static/portfolio/images/og-image.jpg",
+          "jobTitle": "Python & Django Developer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Independent Software Developer"
+          },
+          "description": "Lalit Chamadiya is a Python and Django developer from Gujarat, India, building modern web applications, software systems, and AI-driven projects.",
+          "sameAs": [
+            "https://github.com/lalitchamadiya",
+            "https://www.linkedin.com/in/lalit-chamadiya-652310307/"
+          ],
+          "knowsAbout": [
+            "Python",
+            "Django",
+            "Web Development",
+            "Software Development",
+            "Artificial Intelligence",
+            "REST APIs",
+            "Database Development",
+            "Cybersecurity",
+            "MySQL"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Junagadh",
+            "addressRegion": "Gujarat",
+            "addressCountry": "India"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.lalitchamadiya.dev/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "About Lalit Chamadiya",
+              "item": "https://www.lalitchamadiya.dev/about/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'portfolio:index' %}" class="nav-logo">
+                <span class="logo-accent">Lalit</span> Chamadiya
+            </a>
+            <nav class="nav-menu">
+                <a href="{% url 'portfolio:index' %}" class="nav-link">Home</a>
+                <a href="{% url 'portfolio:about' %}" class="nav-link active">About</a>
+                <a href="{% url 'portfolio:index' %}#projects" class="nav-link">Projects</a>
+                <a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a>
+                <a href="{% url 'portfolio:contact' %}" class="nav-link btn-nav">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container section-padding">
+            <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+                <a href="{% url 'portfolio:index' %}">Home</a> &rsaquo;
+                <span>About Lalit Chamadiya</span>
+            </nav>
+
+            <article class="detail-card glass-panel" style="margin-top: 1.5rem;">
+                <div class="official-badge" style="display:inline-block; padding: 0.25rem 0.75rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 999px; color: #38bdf8; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">
+                    Official Website of Lalit Chamadiya
+                </div>
+
+                <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 1.5rem;">
+                    About <span class="gradient-text">Lalit Chamadiya</span>
+                </h1>
+
+                <p class="hero-subtitle" style="font-size: 1.25rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 2rem;">
+                    Lalit Chamadiya is a Python and Django developer from Gujarat, India, dedicated to engineering scalable web applications, robust backend architectures, and software solutions.
+                </p>
+
+                <hr style="border:0; border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0;">
+
+                <section class="content-body" style="line-height: 1.8; font-size: 1.1rem; color: var(--text-color);">
+                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                        Personal Entity &amp; Professional Identity
+                    </h2>
+                    <p>
+                        As a full-stack Python web developer based in Gujarat, India, <strong>Lalit Chamadiya</strong> specializes in designing database-driven web platforms using the Django framework. With a strong academic background in Master of Computer Applications (MCA), Lalit applies software engineering principles to turn real-world operational challenges into sleek, automated web applications.
+                    </p>
+
+                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                        Python &amp; Django Development Philosophy
+                    </h2>
+                    <p>
+                        Lalit Chamadiya believes in clean architecture, type safety, modular design, and robust security. Whether developing complex database models in Django ORM or crafting dynamic dynamic interfaces, the focus remains on maintainability, fast execution, and Core Web Vitals performance.
+                    </p>
+
+                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                        Education &amp; Academic Qualifications
+                    </h2>
+                    <ul style="list-style: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                        {% for edu in educations %}
+                        <li style="margin-bottom: 0.75rem;">
+                            <strong>{{ edu.degree }}</strong> — {{ edu.institution }} ({{ edu.duration }})
+                            {% if edu.description %}<br><span style="color: var(--text-muted); font-size: 0.95rem;">{{ edu.description }}</span>{% endif %}
+                        </li>
+                        {% empty %}
+                        <li>Master of Computer Applications (MCA) Scholar, Gujarat, India</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                        Core Technical Competencies
+                    </h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
+                        {% for skill in skills %}
+                        <span class="skill-tag" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.95rem;">
+                            {{ skill.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+
+                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                        Featured Software Projects by Lalit Chamadiya
+                    </h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                        {% for proj in featured_projects %}
+                        <div class="project-card glass-panel" style="padding: 1.25rem;">
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">
+                                <a href="{% url 'portfolio:project_detail' slug=proj.slug %}" style="color: #fff; text-decoration: none;">
+                                    {{ proj.title }}
+                                </a>
+                            </h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">
+                                {{ proj.short_description }}
+                            </p>
+                            <a href="{% url 'portfolio:project_detail' slug=proj.slug %}" class="btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                                View Details &rsaquo;
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2.5rem; margin-bottom: 1rem;">
+                        Connect With Lalit Chamadiya
+                    </h2>
+                    <p style="margin-bottom: 1.5rem;">
+                        You can connect with Lalit Chamadiya across official professional channels or reach out directly for full-stack Python development projects and inquiries.
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://github.com/lalitchamadiya" target="_blank" rel="noopener" class="btn-primary" style="padding: 0.6rem 1.2rem;">
+                            Lalit Chamadiya on GitHub &rsaquo;
+                        </a>
+                        <a href="https://www.linkedin.com/in/lalit-chamadiya-652310307/" target="_blank" rel="noopener" class="btn-secondary" style="padding: 0.6rem 1.2rem;">
+                            Lalit Chamadiya on LinkedIn &rsaquo;
+                        </a>
+                        <a href="{% url 'portfolio:contact' %}" class="btn-nav" style="padding: 0.6rem 1.2rem; display: inline-flex; align-items: center;">
+                            Contact Lalit Chamadiya &rsaquo;
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 <strong>Lalit Chamadiya — Python &amp; Django Developer</strong> | Official Website</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+                <a href="{% url 'portfolio:index' %}" style="color: var(--text-muted);">Home</a> &bull;
+                <a href="{% url 'portfolio:about' %}" style="color: var(--text-muted);">About Lalit Chamadiya</a> &bull;
+                <a href="{% url 'portfolio:articles_index' %}" style="color: var(--text-muted);">Technical Articles</a> &bull;
+                <a href="{% url 'portfolio:contact' %}" style="color: var(--text-muted);">Contact</a> &bull;
+                <a href="{% url 'portfolio:sitemap_xml' %}" style="color: var(--text-muted);">Sitemap</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
