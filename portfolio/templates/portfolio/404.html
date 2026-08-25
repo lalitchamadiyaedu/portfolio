@@ -27,18 +27,19 @@
     </a>
     <ul class="nav-links">
       <li><a href="{% url 'portfolio:index' %}#home" class="nav-link">Home</a></li>
-      <li><a href="{% url 'portfolio:about' %}" class="nav-link">About</a></li>
+      <li><a href="{% url 'portfolio:index' %}#about" class="nav-link">About</a></li>
       <li><a href="{% url 'portfolio:index' %}#skills" class="nav-link">Skills</a></li>
       <li><a href="{% url 'portfolio:index' %}#projects" class="nav-link">Projects</a></li>
-      <li><a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a></li>
-      <li><a href="{% url 'portfolio:contact' %}" class="nav-link">Contact</a></li>
+      <li><a href="{% url 'portfolio:index' %}#education" class="nav-link">Education</a></li>
+      <li><a href="{% url 'portfolio:index' %}#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="{% url 'portfolio:index' %}#contact" class="nav-link">Contact</a></li>
     </ul>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
       <i class="fas fa-bars"></i>
     </button>
 
-    <a href="{% url 'portfolio:contact' %}" class="nav-cta">Get In Touch</a>
+    <a href="{% url 'portfolio:index' %}#contact" class="nav-cta">Get In Touch</a>
   </nav>
 
   <main style="padding-top: 140px; padding-bottom: 100px; text-align: center;">
@@ -61,8 +62,8 @@
           <a href="{% url 'portfolio:index' %}#projects" class="btn btn-outline">
             <i class="fas fa-briefcase"></i> View Featured Projects
           </a>
-          <a href="{% url 'portfolio:articles_index' %}" class="btn btn-outline">
-            <i class="fas fa-newspaper"></i> Read Technical Articles
+          <a href="{% url 'portfolio:index' %}#about" class="btn btn-outline">
+            <i class="fas fa-user"></i> About Lalit Chamadiya
           </a>
         </div>
 
@@ -74,7 +75,7 @@
             <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
               {% for project in projects %}
                 <li>
-                  <a href="{{ project.get_absolute_url }}" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600;">
+                  <a href="{% url 'portfolio:index' %}#projects" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600;">
                     <i class="fas fa-chevron-right" style="font-size: 0.8rem; margin-right: 0.4rem;"></i> {{ project.title }}
                   </a>
                 </li>

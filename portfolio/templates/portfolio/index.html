@@ -124,20 +124,19 @@
 
     <ul class="nav-links">
       <li><a href="#home" class="nav-link active">Home</a></li>
-      <li><a href="{% url 'portfolio:about' %}" class="nav-link">About</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
       <li><a href="#skills" class="nav-link">Skills</a></li>
       <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a></li>
       <li><a href="#education" class="nav-link">Education</a></li>
       <li><a href="#achievements" class="nav-link">Achievements</a></li>
-      <li><a href="{% url 'portfolio:contact' %}" class="nav-link">Contact</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
     </ul>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
       <i class="fas fa-bars"></i>
     </button>
 
-    <a href="{% url 'portfolio:contact' %}" class="nav-cta">Get In Touch</a>
+    <a href="#contact" class="nav-cta">Get In Touch</a>
   </nav>
 
   <!-- Main Content -->
@@ -164,7 +163,7 @@
               <a href="#projects" class="btn btn-primary">
                 <i class="fas fa-briefcase"></i> Explore Featured Projects
               </a>
-              <a href="{% url 'portfolio:about' %}" class="btn btn-outline">
+              <a href="#about" class="btn btn-outline">
                 <i class="fas fa-user"></i> About Lalit Chamadiya
               </a>
               {% if profile.resume_file %}
@@ -327,10 +326,20 @@
                 </div>
 
                 <div class="project-footer">
-                  <a href="{{ project.get_absolute_url }}" class="project-link" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;">
-                    <i class="fas fa-external-link-alt"></i> View {{ project.title }} Case Study
-                  </a>
-                  <i class="fas fa-arrow-right" style="color: var(--accent-cyan);"></i>
+                  {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-link">
+                      <i class="fab fa-github"></i> GitHub Code
+                    </a>
+                  {% endif %}
+                  {% if project.live_url %}
+                    <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="project-link" style="color: var(--accent-cyan);">
+                      <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                  {% else %}
+                    <button type="button" onclick="openProjectModal('{{ project.title|escapejs }}', '{{ project.tech_stack|escapejs }}', '{{ project.short_description|escapejs }}', '{{ project.category }}')" class="project-link" style="background: none; border: none; cursor: pointer; color: var(--accent-cyan); font-family: inherit; font-weight: 600; padding: 0;">
+                      <i class="fas fa-info-circle"></i> Quick Overview
+                    </button>
+                  {% endif %}
                 </div>
               </div>
             </div>
@@ -338,48 +347,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Technical Articles Section -->
-    {% if latest_articles %}
-      <section class="articles-section" id="articles" style="padding: 80px 0;">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-subtitle">Knowledge Sharing</span>
-            <h2 class="section-title">Technical Articles & Insights</h2>
-            <p class="section-description">
-              In-depth engineering articles covering Python web development, Django security, ORM optimization, and system design.
-            </p>
-          </div>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-            {% for article in latest_articles %}
-              <div class="glass-card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <span class="project-tag" style="margin-bottom: 0.75rem; display: inline-block;">{{ article.category }}</span>
-                  <h3 style="font-size: 1.3rem; font-family: 'Outfit', sans-serif; margin-bottom: 0.75rem;">
-                    <a href="{{ article.get_absolute_url }}" style="color: var(--text-main); text-decoration: none;">
-                      {{ article.title }}
-                    </a>
-                  </h3>
-                  <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.2rem;">
-                    {{ article.summary }}
-                  </p>
-                </div>
-                <a href="{{ article.get_absolute_url }}" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
-                  Read Article <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            {% endfor %}
-          </div>
-
-          <div style="text-align: center;">
-            <a href="{% url 'portfolio:articles_index' %}" class="btn btn-outline">
-              <i class="fas fa-newspaper"></i> View All Technical Articles
-            </a>
-          </div>
-        </div>
-      </section>
-    {% endif %}
 
     <!-- Education Timeline Section -->
     <section class="education-section" id="education">
