@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found (404) | Lalit Chamadiya — Python & Django Developer</title>
+  <meta name="robots" content="noindex, follow">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <a href="{% url 'portfolio:index' %}" class="nav-brand">
+      <div class="brand-avatar"><i class="fas fa-code"></i></div>
+      <span class="brand-name">Lalit Chamadiya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{% url 'portfolio:index' %}#home" class="nav-link">Home</a></li>
+      <li><a href="{% url 'portfolio:index' %}#about" class="nav-link">About</a></li>
+      <li><a href="{% url 'portfolio:index' %}#skills" class="nav-link">Skills</a></li>
+      <li><a href="{% url 'portfolio:index' %}#projects" class="nav-link">Projects</a></li>
+      <li><a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a></li>
+      <li><a href="{% url 'portfolio:index' %}#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="{% url 'portfolio:index' %}#contact" class="nav-cta">Get In Touch</a>
+  </nav>
+
+  <main style="padding-top: 140px; padding-bottom: 100px; text-align: center;">
+    <div class="container" style="max-width: 800px;">
+      <div class="glass-card" style="padding: 3.5rem 2rem;">
+        <div style="font-size: 5rem; font-weight: 800; font-family: 'Outfit', sans-serif; background: linear-gradient(135deg, var(--primary-color), var(--accent-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem;">
+          404
+        </div>
+        <h1 style="font-size: 2rem; color: var(--text-main); margin-bottom: 1rem;">
+          Page Not Found
+        </h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+          The requested page URL does not exist or has been moved. Explore Lalit Chamadiya's projects, technical articles, or return to the main portfolio.
+        </p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem;">
+          <a href="{% url 'portfolio:index' %}" class="btn btn-primary">
+            <i class="fas fa-home"></i> Return to Homepage
+          </a>
+          <a href="{% url 'portfolio:index' %}#projects" class="btn btn-outline">
+            <i class="fas fa-briefcase"></i> View Featured Projects
+          </a>
+          <a href="{% url 'portfolio:articles_index' %}" class="btn btn-outline">
+            <i class="fas fa-newspaper"></i> Read Technical Articles
+          </a>
+        </div>
+
+        {% if projects %}
+          <div style="text-align: left; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+            <h3 style="font-size: 1.1rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 1rem;">
+              Popular Projects:
+            </h3>
+            <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+              {% for project in projects %}
+                <li>
+                  <a href="{{ project.get_absolute_url }}" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600;">
+                    <i class="fas fa-chevron-right" style="font-size: 0.8rem; margin-right: 0.4rem;"></i> {{ project.title }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p class="copyright">&copy; 2026 Lalit Chamadiya. Python & Django Developer in Gujarat, India.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Profile, Education, Skill, Project, Achievement, ContactMessage
+from .models import Profile, Education, Skill, Project, Achievement, ContactMessage, Article
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
@@ -23,6 +23,13 @@ class ProjectAdmin(admin.ModelAdmin):
     list_editable = ('is_featured', 'order')
     prepopulated_fields = {'slug': ('title',)}
 
+@admin.register(Article)
+class ArticleAdmin(admin.ModelAdmin):
+    list_display = ('title', 'category', 'reading_time_minutes', 'is_published', 'published_at')
+    list_filter = ('category', 'is_published')
+    list_editable = ('is_published',)
+    prepopulated_fields = {'slug': ('title',)}
+
 @admin.register(Achievement)
 class AchievementAdmin(admin.ModelAdmin):
     list_display = ('title', 'issuer', 'date_or_year', 'order')
@@ -34,3 +41,4 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_filter = ('is_read', 'submitted_at')
     readonly_fields = ('name', 'email', 'subject', 'message', 'submitted_at')
     list_editable = ('is_read',)
+

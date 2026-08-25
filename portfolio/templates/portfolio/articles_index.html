@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python & Django Technical Articles | Lalit Chamadiya</title>
+  <meta name="description" content="Technical articles, engineering insights, Django optimization techniques, and web development guides by Lalit Chamadiya, Python & Django developer in Gujarat, India.">
+  <meta name="keywords" content="Python articles, Django development guide, Python web development, Django ORM optimization, Django security, Lalit Chamadiya">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.lalitchamadiya.dev/articles/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <a href="{% url 'portfolio:index' %}" class="nav-brand">
+      <div class="brand-avatar"><i class="fas fa-code"></i></div>
+      <span class="brand-name">Lalit Chamadiya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{% url 'portfolio:index' %}#home" class="nav-link">Home</a></li>
+      <li><a href="{% url 'portfolio:index' %}#about" class="nav-link">About</a></li>
+      <li><a href="{% url 'portfolio:index' %}#skills" class="nav-link">Skills</a></li>
+      <li><a href="{% url 'portfolio:index' %}#projects" class="nav-link">Projects</a></li>
+      <li><a href="{% url 'portfolio:articles_index' %}" class="nav-link active">Articles</a></li>
+      <li><a href="{% url 'portfolio:index' %}#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="{% url 'portfolio:index' %}#contact" class="nav-cta">Get In Touch</a>
+  </nav>
+
+  <main style="padding-top: 100px; padding-bottom: 80px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Engineering Insights</span>
+        <h1 class="section-title" style="font-size: 2.5rem;">Python & Django Development Articles</h1>
+        <p class="section-description">
+          In-depth technical writeups on web architecture, database optimization, Django system design, and software engineering principles.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        {% for article in articles %}
+          <div class="glass-card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <span class="project-tag">{{ article.category }}</span>
+                <span style="font-size: 0.85rem; color: var(--text-dim);"><i class="far fa-clock"></i> {{ article.reading_time_minutes }} min read</span>
+              </div>
+              <h2 style="font-size: 1.4rem; font-family: 'Outfit', sans-serif; color: var(--text-main); margin-bottom: 0.75rem; line-height: 1.4;">
+                <a href="{{ article.get_absolute_url }}" style="color: var(--text-main); text-decoration: none;">
+                  {{ article.title }}
+                </a>
+              </h2>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                {{ article.summary }}
+              </p>
+            </div>
+
+            <div>
+              <div style="margin-bottom: 1rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                {% for tag in article.tags_list %}
+                  <span class="tech-badge" style="font-size: 0.75rem;">#{{ tag }}</span>
+                {% endfor %}
+              </div>
+              <a href="{{ article.get_absolute_url }}" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                Read Full Article <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+              </a>
+            </div>
+          </div>
+        {% empty %}
+          <div class="glass-card" style="padding: 3rem; text-align: center; grid-column: 1 / -1;">
+            <p style="color: var(--text-muted);">New technical articles are being prepared. Check back soon!</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p class="copyright">&copy; 2026 Lalit Chamadiya. Python & Django Developer.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>

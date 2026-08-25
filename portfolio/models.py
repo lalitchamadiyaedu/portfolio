@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 
 class Profile(models.Model):
     full_name = models.CharField(max_length=100, default="Lalit Chamadiya")
@@ -6,10 +7,10 @@ class Profile(models.Model):
     bio = models.TextField(help_text="Career Objective / Bio")
     email = models.EmailField(default="lalitchamadiya9@gmail.com")
     phone = models.CharField(max_length=20, default="+91 93274 31562")
-    location = models.CharField(max_length=150, default="Chuda (Sorath), Ta-Bhesan, Dist-Junagadh")
+    location = models.CharField(max_length=150, default="Chuda (Sorath), Ta-Bhesan, Dist-Junagadh, Gujarat")
     resume_file = models.FileField(upload_to="resume/", blank=True, null=True)
-    github_url = models.URLField(blank=True, default="https://github.com")
-    linkedin_url = models.URLField(blank=True, default="https://linkedin.com")
+    github_url = models.URLField(blank=True, default="https://github.com/lalitchamadiya")
+    linkedin_url = models.URLField(blank=True, default="https://www.linkedin.com/in/lalit-chamadiya-652310307/")
     profile_image = models.ImageField(upload_to="profile/", blank=True, null=True)
 
     class Meta:
@@ -78,14 +79,34 @@ class Project(models.Model):
     order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    # SEO & Rich Detail Content Fields
+    meta_title = models.CharField(max_length=150, blank=True, help_text="SEO Title Tag for Project Page")
+    meta_description = models.CharField(max_length=300, blank=True, help_text="SEO Meta Description")
+    problem_statement = models.TextField(blank=True, help_text="Problem statement & requirements")
+    key_features = models.TextField(blank=True, help_text="Key system features & functionalities")
+    architecture_notes = models.TextField(blank=True, help_text="Architecture & database design notes")
+    challenges_solved = models.TextField(blank=True, help_text="Engineering challenges solved")
+    results_outcomes = models.TextField(blank=True, help_text="Results achieved & performance metrics")
+
     class Meta:
         ordering = ['order', '-created_at']
 
     def __str__(self):
         return self.title
 
+    def get_absolute_url(self):
+        if self.slug:
+            return reverse('portfolio:project_detail', kwargs={'slug': self.slug})
+        return reverse('portfolio:index') + '#projects'
+
     def tech_list(self):
         return [t.strip() for t in self.tech_stack.split(',') if t.strip()]
+
+    def features_as_list(self):
+        if not self.key_features:
+            return []
+        return [f.strip() for f in self.key_features.split('\n') if f.strip()]
+
 
 
 class Achievement(models.Model):
@@ -116,3 +137,33 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"Message from {self.name} - {self.subject}"
+
+
+class Article(models.Model):
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(unique=True, blank=True)
+    meta_title = models.CharField(max_length=150, blank=True, help_text="SEO Title Tag")
+    meta_description = models.CharField(max_length=300, blank=True, help_text="SEO Meta Description")
+    summary = models.TextField(help_text="Short summary for article list")
+    content = models.TextField(help_text="Full markdown or HTML article content")
+    category = models.CharField(max_length=50, default="Python & Django")
+    reading_time_minutes = models.PositiveIntegerField(default=5)
+    tech_tags = models.CharField(max_length=200, help_text="Comma-separated tags e.g. Python, Django, Security, ORM")
+    is_published = models.BooleanField(default=True)
+    published_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-published_at']
+        verbose_name = "Technical Article"
+        verbose_name_plural = "Technical Articles"
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse('portfolio:article_detail', kwargs={'slug': self.slug})
+
+    def tags_list(self):
+        return [t.strip() for t in self.tech_tags.split(',') if t.strip()]
+

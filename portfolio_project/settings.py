@@ -145,6 +145,13 @@ else:
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
+# Technical SEO & Security Headers Configuration
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+REFERRER_POLICY = 'strict-origin-when-cross-origin'
+
+
 
 
 
