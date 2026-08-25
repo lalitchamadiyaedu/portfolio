@@ -95,8 +95,10 @@ class Project(models.Model):
         return self.title
 
     def get_absolute_url(self):
-        if self.slug:
-            return reverse('portfolio:project_detail', kwargs={'slug': self.slug})
+        if self.live_url:
+            return self.live_url
+        if self.github_url:
+            return self.github_url
         return reverse('portfolio:index') + '#projects'
 
     def tech_list(self):
@@ -162,7 +164,7 @@ class Article(models.Model):
         return self.title
 
     def get_absolute_url(self):
-        return reverse('portfolio:article_detail', kwargs={'slug': self.slug})
+        return reverse('portfolio:index') + '#articles'
 
     def tags_list(self):
         return [t.strip() for t in self.tech_tags.split(',') if t.strip()]

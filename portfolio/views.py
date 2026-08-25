@@ -3,7 +3,7 @@ from django.http import JsonResponse, HttpResponse
 from django.views.decorators.http import require_POST
 from django.core.mail import send_mail
 from django.conf import settings
-from .models import Profile, Education, Skill, Project, Achievement, ContactMessage
+from .models import Profile, Education, Skill, Project, Achievement, ContactMessage, Article
 
 def get_base_profile():
     profile = Profile.objects.first()
@@ -25,6 +25,7 @@ def index(request):
     skills = Skill.objects.all()
     projects = Project.objects.all()
     achievements = Achievement.objects.all()
+    articles = Article.objects.filter(is_published=True)
 
     skills_by_category = {
         'backend': skills.filter(category='backend'),
@@ -40,6 +41,7 @@ def index(request):
         'skills_by_category': skills_by_category,
         'projects': projects,
         'achievements': achievements,
+        'articles': articles,
     }
     return render(request, 'portfolio/index.html', context)
 

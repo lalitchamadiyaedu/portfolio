@@ -11,34 +11,34 @@
   <meta name="theme-color" content="#07090e">
 
   <!-- Primary SEO Meta Tags -->
-  <meta name="description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India. Explore his projects, skills, education, software development work, and portfolio.">
-  <meta name="keywords" content="Lalit Chamadiya, Lalit Chamadiya developer, Lalit Chamadiya Python developer, Lalit Chamadiya Django developer, Python developer in Gujarat, Django developer in Gujarat, Python Django developer India, Full-stack Python developer, Django web developer, Hostel Management System Django, Library Management System Django">
+  <meta name="description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India, building secure, scalable web applications, software systems, and AI-driven projects.">
+  <meta name="keywords" content="Lalit Chamadiya, Lalit Chamadiya developer, Lalit Chamadiya Python developer, Lalit Chamadiya Django developer, Python Django developer, Python developer Gujarat, Django developer Gujarat, Python developer India, Django developer India, freelance Python developer, freelance Django developer">
   <meta name="author" content="Lalit Chamadiya">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.lalitchamadiya.dev/">
 
   <!-- Open Graph / Facebook / LinkedIn Meta Tags -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.lalitchamadiya.dev/">
   <meta property="og:title" content="Lalit Chamadiya | Python &amp; Django Developer">
-  <meta property="og:description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India. Explore his projects, skills, education, software development work, and portfolio.">
-  <meta property="og:site_name" content="Lalit Chamadiya — Official Website">
+  <meta property="og:description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India, building secure, scalable web applications, software systems, and AI-driven projects.">
+  <meta property="og:site_name" content="Lalit Chamadiya">
   <meta property="og:locale" content="en_US">
   {% if profile.profile_image %}
-    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}">
+    <meta property="og:image" content="https://www.lalitchamadiya.dev{{ profile.profile_image.url }}">
   {% else %}
-    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/favicon.svg' %}">
+    <meta property="og:image" content="https://www.lalitchamadiya.dev{% static 'portfolio/favicon.svg' %}">
   {% endif %}
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.lalitchamadiya.dev/">
   <meta name="twitter:title" content="Lalit Chamadiya | Python &amp; Django Developer">
-  <meta name="twitter:description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India. Explore his projects, skills, education, software development work, and portfolio.">
+  <meta name="twitter:description" content="Lalit Chamadiya is a Python and Django developer from Gujarat, India, building secure, scalable web applications, software systems, and AI-driven projects.">
   {% if profile.profile_image %}
-    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}">
+    <meta name="twitter:image" content="https://www.lalitchamadiya.dev{{ profile.profile_image.url }}">
   {% else %}
-    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/favicon.svg' %}">
+    <meta name="twitter:image" content="https://www.lalitchamadiya.dev{% static 'portfolio/favicon.svg' %}">
   {% endif %}
 
   <!-- JSON-LD Structured Data Schema Markup (Google Search Rich Results) -->
@@ -51,10 +51,10 @@
         "@id": "https://www.lalitchamadiya.dev/#person",
         "name": "Lalit Chamadiya",
         "jobTitle": "Python & Django Developer",
-        "description": "Lalit Chamadiya is a Python and Django developer from Gujarat, India, building modern web applications, software systems, and AI-driven projects.",
+        "description": "Lalit Chamadiya is a Python and Django developer from Gujarat, India, building secure, scalable web applications, software systems, and AI-driven projects.",
         "url": "https://www.lalitchamadiya.dev/",
         {% if profile.profile_image %}
-        "image": "{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}",
+        "image": "https://www.lalitchamadiya.dev{{ profile.profile_image.url }}",
         {% endif %}
         "email": "mailto:{{ profile.email }}",
         "telephone": "{{ profile.phone }}",
@@ -81,7 +81,6 @@
           "REST APIs",
           "Database Development",
           "Cybersecurity",
-          "Software Projects",
           "MySQL"
         ]
       },
@@ -90,7 +89,6 @@
         "@id": "https://www.lalitchamadiya.dev/#website",
         "url": "https://www.lalitchamadiya.dev/",
         "name": "Lalit Chamadiya",
-        "description": "Official Website of Lalit Chamadiya — Python & Django Developer in Gujarat, India.",
         "publisher": {
           "@id": "https://www.lalitchamadiya.dev/#person"
         }
@@ -113,31 +111,36 @@
   <!-- Interactive 3D/Particle Canvas -->
   <canvas id="bg-canvas"></canvas>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar" id="navbar">
-    <a href="#home" class="nav-brand">
-      <div class="brand-avatar" title="Lalit Chamadiya">
-        <i class="fas fa-code"></i>
-      </div>
-      <span class="brand-name">Lalit Chamadiya</span>
-    </a>
+  <!-- Header & Navigation Bar -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="nav-brand" aria-label="Lalit Chamadiya Homepage">
+        <div class="brand-avatar" title="Lalit Chamadiya">
+          <i class="fas fa-code"></i>
+        </div>
+        <span class="brand-name">Lalit Chamadiya</span>
+      </a>
 
-    <ul class="nav-links">
-      <li><a href="#home" class="nav-link active">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#education" class="nav-link">Education</a></li>
-      <li><a href="#achievements" class="nav-link">Achievements</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        {% if articles %}
+          <li><a href="#articles" class="nav-link">Articles</a></li>
+        {% endif %}
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
 
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-      <i class="fas fa-bars"></i>
-    </button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
 
-    <a href="#contact" class="nav-cta">Get In Touch</a>
-  </nav>
+      <a href="#contact" class="nav-cta">Get In Touch</a>
+    </nav>
+  </header>
 
   <!-- Main Content -->
   <main>
@@ -156,7 +159,7 @@
             </h1>
 
             <p class="hero-bio" style="font-size: 1.2rem; line-height: 1.7; color: var(--text-color); font-weight: 500; margin-bottom: 1.5rem;">
-              Lalit Chamadiya is a Python and Django developer from Gujarat, India, building modern web applications, software systems, and AI-driven projects.
+              Lalit Chamadiya is a Python and Django developer from Gujarat, India, building secure, scalable web applications, software systems, and AI-driven projects.
             </p>
 
             <div class="hero-actions">
@@ -174,21 +177,20 @@
             </div>
           </div>
 
-
           <div class="hero-card-wrapper">
             <div class="glass-card hero-card">
               <div class="hero-avatar-wrapper">
                 <div class="hero-avatar-inner">
                   {% if profile.profile_image %}
-                    <img src="{{ profile.profile_image.url }}" alt="Lalit Chamadiya - Python & Django Developer in Gujarat" width="160" height="160" loading="eager" fetchpriority="high">
+                    <img src="{{ profile.profile_image.url }}" alt="Lalit Chamadiya, Python and Django Developer" width="160" height="160" loading="eager" fetchpriority="high">
                   {% else %}
                     <i class="fas fa-user-code"></i>
                   {% endif %}
                 </div>
               </div>
 
-              <h3 class="hero-card-name">Lalit Chamadiya</h3>
-              <p class="hero-card-role">Python & Django Web Developer</p>
+              <div class="hero-card-name" style="font-size: 1.3rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text-main); margin-top: 0.5rem;">Lalit Chamadiya</div>
+              <p class="hero-card-role">Python &amp; Django Web Developer</p>
 
               <div class="hero-stats">
                 <div class="stat-item">
@@ -226,7 +228,7 @@
             <i class="fas fa-quote-left" style="margin-right: 0.5rem;"></i> Software Engineering Philosophy
           </h3>
           <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8;">
-            Motivated MCA (Master of Computer Applications) developer with deep expertise in Python, Django, database query optimization, MySQL, and full-stack web application development. Specialized in crafting robust management software such as Hostel Management Systems and Library Management Systems with clean architecture and secure authentication. Based in Gujarat, India.
+            I build secure, scalable web applications and software systems using Python, Django, MySQL, and modern web technologies. Motivated MCA (Master of Computer Applications) developer with deep expertise in Python backend architectures, database query optimization, REST APIs, and full-stack web application development. Specialized in crafting robust management software such as Hostel Management Systems and Library Management Systems with clean architecture and secure authentication. Based in Gujarat, India.
           </p>
         </div>
 
@@ -264,7 +266,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-subtitle">Technical Competency</span>
-          <h2 class="section-title">Python & Django Development Skills</h2>
+          <h2 class="section-title">Skills</h2>
           <p class="section-description">
             Core technologies, backend frameworks, database engines, and frontend design tools utilized in enterprise software development.
           </p>
@@ -314,7 +316,7 @@
         <div class="projects-grid">
           {% for project in projects %}
             <div class="project-card-wrapper" data-category="{{ project.category }}">
-              <div class="glass-card project-card">
+              <article class="glass-card project-card">
                 <span class="project-tag">{{ project.get_category_display }}</span>
                 <h3 class="project-title">{{ project.title }}</h3>
                 <p class="project-desc">{{ project.short_description }}</p>
@@ -327,26 +329,65 @@
 
                 <div class="project-footer">
                   {% if project.github_url %}
-                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Code for {{ project.title }}">
                       <i class="fab fa-github"></i> GitHub Code
                     </a>
                   {% endif %}
                   {% if project.live_url %}
-                    <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="project-link" style="color: var(--accent-cyan);">
+                    <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="project-link" style="color: var(--accent-cyan);" aria-label="Live Demo for {{ project.title }}">
                       <i class="fas fa-external-link-alt"></i> Live Demo
                     </a>
                   {% else %}
-                    <button type="button" onclick="openProjectModal('{{ project.title|escapejs }}', '{{ project.tech_stack|escapejs }}', '{{ project.short_description|escapejs }}', '{{ project.category }}')" class="project-link" style="background: none; border: none; cursor: pointer; color: var(--accent-cyan); font-family: inherit; font-weight: 600; padding: 0;">
+                    <button type="button" onclick="openProjectModal('{{ project.title|escapejs }}', '{{ project.tech_stack|escapejs }}', '{{ project.short_description|escapejs }}', '{{ project.category }}')" class="project-link" style="background: none; border: none; cursor: pointer; color: var(--accent-cyan); font-family: inherit; font-weight: 600; padding: 0;" aria-label="Quick Overview for {{ project.title }}">
                       <i class="fas fa-info-circle"></i> Quick Overview
                     </button>
                   {% endif %}
                 </div>
-              </div>
+              </article>
             </div>
           {% endfor %}
         </div>
       </div>
     </section>
+
+    <!-- Technical Articles Section -->
+    {% if articles %}
+      <section class="articles-section" id="articles" style="padding: 80px 0;">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">Knowledge Sharing</span>
+            <h2 class="section-title">Technical Articles</h2>
+            <p class="section-description">
+              In-depth engineering articles covering Python web development, Django security, ORM optimization, and system design.
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            {% for article in articles %}
+              <article class="glass-card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span class="project-tag" style="margin-bottom: 0.75rem; display: inline-block;">{{ article.category }}</span>
+                  <h3 style="font-size: 1.3rem; font-family: 'Outfit', sans-serif; margin-bottom: 0.75rem; color: var(--text-main);">
+                    {{ article.title }}
+                  </h3>
+                  <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.2rem;">
+                    {{ article.summary }}
+                  </p>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 1rem; margin-top: 1rem;">
+                  <span style="font-size: 0.85rem; color: var(--text-dim);">
+                    <i class="fas fa-clock" style="margin-right: 0.3rem;"></i> {{ article.reading_time_minutes }} min read
+                  </span>
+                  <span style="font-size: 0.85rem; color: var(--accent-cyan); font-weight: 600;">
+                    Lalit Chamadiya
+                  </span>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
 
     <!-- Education Timeline Section -->
     <section class="education-section" id="education">
@@ -384,8 +425,8 @@
     <section class="achievements-section" id="achievements">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">Certifications & Honors</span>
-          <h2 class="section-title">Certifications & Achievements</h2>
+          <span class="section-subtitle">Certifications &amp; Honors</span>
+          <h2 class="section-title">Certifications &amp; Achievements</h2>
           <p class="section-description">
             Technical certifications, competitive programming accomplishments, and academic recognitions.
           </p>
@@ -499,20 +540,19 @@
     <div class="container">
       <div class="footer-content">
         <div class="social-links">
-          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub">
+          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub" aria-label="Open GitHub profile of Lalit Chamadiya">
             <i class="fab fa-github"></i>
           </a>
-          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn">
+          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="Open LinkedIn profile of Lalit Chamadiya">
             <i class="fab fa-linkedin-in"></i>
           </a>
-          <a href="mailto:{{ profile.email }}" class="social-icon" title="Email">
+          <a href="mailto:{{ profile.email }}" class="social-icon" title="Email" aria-label="Send email to Lalit Chamadiya">
             <i class="fas fa-envelope"></i>
           </a>
         </div>
         <p class="copyright">
           &copy; 2026 <strong>Lalit Chamadiya — Python &amp; Django Developer</strong> | Official Website. All rights reserved.
         </p>
-
       </div>
     </div>
   </footer>
