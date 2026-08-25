@@ -11,13 +11,14 @@
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/favicon.svg' %}">
+    <meta name="theme-color" content="#07090e">
     
     <!-- Open Graph / Social Sharing Cards -->
     <meta property="og:type" content="profile">
     <meta property="og:title" content="About Lalit Chamadiya | Python &amp; Django Developer">
     <meta property="og:description" content="Detailed professional profile and background of Lalit Chamadiya, Python and Django Developer based in Gujarat, India.">
     <meta property="og:url" content="https://www.lalitchamadiya.dev/about/">
-    <meta property="og:image" content="https://www.lalitchamadiya.dev/static/portfolio/images/og-image.jpg">
+    <meta property="og:image" content="https://www.lalitchamadiya.dev/static/portfolio/favicon.svg">
     <meta property="og:site_name" content="Lalit Chamadiya — Official Website">
 
     <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +28,8 @@
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
 
     <!-- JSON-LD Structured Data: Person & BreadcrumbList -->
@@ -40,7 +42,6 @@
           "@id": "https://www.lalitchamadiya.dev/#person",
           "name": "Lalit Chamadiya",
           "url": "https://www.lalitchamadiya.dev/",
-          "image": "https://www.lalitchamadiya.dev/static/portfolio/images/og-image.jpg",
           "jobTitle": "Python & Django Developer",
           "worksFor": {
             "@type": "Organization",
@@ -90,120 +91,136 @@
     }
     </script>
 </head>
-<body class="dark-theme">
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="{% url 'portfolio:index' %}" class="nav-logo">
-                <span class="logo-accent">Lalit</span> Chamadiya
-            </a>
-            <nav class="nav-menu">
-                <a href="{% url 'portfolio:index' %}" class="nav-link">Home</a>
-                <a href="{% url 'portfolio:about' %}" class="nav-link active">About</a>
-                <a href="{% url 'portfolio:index' %}#projects" class="nav-link">Projects</a>
-                <a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a>
-                <a href="{% url 'portfolio:contact' %}" class="nav-link btn-nav">Contact</a>
-            </nav>
-        </div>
-    </header>
+<body>
+    <!-- Interactive 3D/Particle Canvas -->
+    <canvas id="bg-canvas"></canvas>
 
-    <main class="page-content">
-        <div class="container section-padding">
-            <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-                <a href="{% url 'portfolio:index' %}">Home</a> &rsaquo;
-                <span>About Lalit Chamadiya</span>
+    <!-- Standardized Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <a href="{% url 'portfolio:index' %}" class="nav-brand">
+            <div class="brand-avatar" title="Lalit Chamadiya">
+                <i class="fas fa-code"></i>
+            </div>
+            <span class="brand-name">Lalit Chamadiya</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'portfolio:index' %}#home" class="nav-link">Home</a></li>
+            <li><a href="{% url 'portfolio:about' %}" class="nav-link active">About</a></li>
+            <li><a href="{% url 'portfolio:index' %}#skills" class="nav-link">Skills</a></li>
+            <li><a href="{% url 'portfolio:index' %}#projects" class="nav-link">Projects</a></li>
+            <li><a href="{% url 'portfolio:articles_index' %}" class="nav-link">Articles</a></li>
+            <li><a href="{% url 'portfolio:contact' %}" class="nav-link">Contact</a></li>
+        </ul>
+
+        <a href="{% url 'portfolio:contact' %}" class="nav-cta">Get In Touch</a>
+    </nav>
+
+    <main style="padding-top: 110px; padding-bottom: 80px;">
+        <div class="container">
+            <!-- Breadcrumb Trail -->
+            <nav aria-label="Breadcrumb" style="margin-bottom: 1.5rem;">
+                <ol style="display: flex; gap: 0.5rem; list-style: none; padding: 0; color: var(--text-dim); font-size: 0.9rem;">
+                    <li><a href="{% url 'portfolio:index' %}" style="color: var(--primary-light); text-decoration: none;">Home</a></li>
+                    <li>/</li>
+                    <li style="color: var(--text-main); font-weight: 500;">About Lalit Chamadiya</li>
+                </ol>
             </nav>
 
-            <article class="detail-card glass-panel" style="margin-top: 1.5rem;">
-                <div class="official-badge" style="display:inline-block; padding: 0.25rem 0.75rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 999px; color: #38bdf8; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">
-                    Official Website of Lalit Chamadiya
+            <article class="glass-card" style="padding: 2.5rem; margin-bottom: 2rem;">
+                <div class="hero-badge" style="margin-bottom: 1.25rem;">
+                    <i class="fas fa-certificate" style="color: var(--accent-cyan);"></i> Official Website of Lalit Chamadiya
                 </div>
 
-                <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 1.5rem;">
+                <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 1.25rem;">
                     About <span class="gradient-text">Lalit Chamadiya</span>
                 </h1>
 
-                <p class="hero-subtitle" style="font-size: 1.25rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 2rem;">
+                <p style="font-size: 1.2rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 2rem;">
                     Lalit Chamadiya is a Python and Django developer from Gujarat, India, dedicated to engineering scalable web applications, robust backend architectures, and software solutions.
                 </p>
 
-                <hr style="border:0; border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0;">
+                <hr style="border:0; border-top: 1px solid var(--glass-border); margin: 2rem 0;">
 
-                <section class="content-body" style="line-height: 1.8; font-size: 1.1rem; color: var(--text-color);">
-                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                <section style="line-height: 1.8; font-size: 1.05rem;">
+                    <h2 style="font-size: 1.6rem; color: var(--accent-cyan); margin-top: 2rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
                         Personal Entity &amp; Professional Identity
                     </h2>
-                    <p>
-                        As a full-stack Python web developer based in Gujarat, India, <strong>Lalit Chamadiya</strong> specializes in designing database-driven web platforms using the Django framework. With a strong academic background in Master of Computer Applications (MCA), Lalit applies software engineering principles to turn real-world operational challenges into sleek, automated web applications.
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        As a full-stack Python web developer based in Gujarat, India, <strong style="color: var(--text-main);">Lalit Chamadiya</strong> specializes in designing database-driven web platforms using the Django framework. With a strong academic background in Master of Computer Applications (MCA), Lalit applies software engineering principles to turn real-world operational challenges into sleek, automated web applications.
                     </p>
 
-                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.6rem; color: var(--accent-cyan); margin-top: 2rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
                         Python &amp; Django Development Philosophy
                     </h2>
-                    <p>
-                        Lalit Chamadiya believes in clean architecture, type safety, modular design, and robust security. Whether developing complex database models in Django ORM or crafting dynamic dynamic interfaces, the focus remains on maintainability, fast execution, and Core Web Vitals performance.
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Lalit Chamadiya believes in clean architecture, type safety, modular design, and robust security. Whether developing complex database models in Django ORM or crafting dynamic interfaces, the focus remains on maintainability, fast execution, and Core Web Vitals performance.
                     </p>
 
-                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.6rem; color: var(--accent-cyan); margin-top: 2rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
                         Education &amp; Academic Qualifications
                     </h2>
-                    <ul style="list-style: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                    <ul style="list-style: disc; margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-muted);">
                         {% for edu in educations %}
                         <li style="margin-bottom: 0.75rem;">
-                            <strong>{{ edu.degree }}</strong> — {{ edu.institution }} ({{ edu.duration }})
-                            {% if edu.description %}<br><span style="color: var(--text-muted); font-size: 0.95rem;">{{ edu.description }}</span>{% endif %}
+                            <strong style="color: var(--text-main);">{{ edu.degree }}</strong> — {{ edu.institution }} ({{ edu.year }})
+                            {% if edu.description %}<br><span style="color: var(--text-dim); font-size: 0.95rem;">{{ edu.description }}</span>{% endif %}
                         </li>
                         {% empty %}
                         <li>Master of Computer Applications (MCA) Scholar, Gujarat, India</li>
                         {% endfor %}
                     </ul>
 
-                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.6rem; color: var(--accent-cyan); margin-top: 2rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
                         Core Technical Competencies
                     </h2>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
+                    <div class="tech-badges" style="margin-bottom: 2rem;">
                         {% for skill in skills %}
-                        <span class="skill-tag" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.95rem;">
+                        <span class="tech-badge" style="font-size: 0.95rem; padding: 0.5rem 0.9rem;">
                             {{ skill.name }}
                         </span>
                         {% endfor %}
                     </div>
 
-                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2rem; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.6rem; color: var(--accent-cyan); margin-top: 2rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
                         Featured Software Projects by Lalit Chamadiya
                     </h2>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem; margin-bottom: 2rem;">
                         {% for proj in featured_projects %}
-                        <div class="project-card glass-panel" style="padding: 1.25rem;">
-                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">
-                                <a href="{% url 'portfolio:project_detail' slug=proj.slug %}" style="color: #fff; text-decoration: none;">
-                                    {{ proj.title }}
-                                </a>
-                            </h3>
-                            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">
-                                {{ proj.short_description }}
-                            </p>
-                            <a href="{% url 'portfolio:project_detail' slug=proj.slug %}" class="btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
-                                View Details &rsaquo;
+                        <div class="glass-card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <span class="project-tag" style="margin-bottom: 0.75rem; display: inline-block;">{{ proj.get_category_display }}</span>
+                                <h3 style="font-size: 1.25rem; font-family: 'Outfit', sans-serif; margin-bottom: 0.5rem;">
+                                    <a href="{% url 'portfolio:project_detail' slug=proj.slug %}" style="color: var(--text-main); text-decoration: none;">
+                                        {{ proj.title }}
+                                    </a>
+                                </h3>
+                                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6;">
+                                    {{ proj.short_description }}
+                                </p>
+                            </div>
+                            <a href="{% url 'portfolio:project_detail' slug=proj.slug %}" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                                View Details <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                         {% endfor %}
                     </div>
 
-                    <h2 style="font-size: 1.75rem; color: #38bdf8; margin-top: 2.5rem; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.6rem; color: var(--accent-cyan); margin-top: 2.5rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
                         Connect With Lalit Chamadiya
                     </h2>
-                    <p style="margin-bottom: 1.5rem;">
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
                         You can connect with Lalit Chamadiya across official professional channels or reach out directly for full-stack Python development projects and inquiries.
                     </p>
                     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="https://github.com/lalitchamadiya" target="_blank" rel="noopener" class="btn-primary" style="padding: 0.6rem 1.2rem;">
-                            Lalit Chamadiya on GitHub &rsaquo;
+                        <a href="https://github.com/lalitchamadiya" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fab fa-github"></i> Lalit Chamadiya on GitHub
                         </a>
-                        <a href="https://www.linkedin.com/in/lalit-chamadiya-652310307/" target="_blank" rel="noopener" class="btn-secondary" style="padding: 0.6rem 1.2rem;">
-                            Lalit Chamadiya on LinkedIn &rsaquo;
+                        <a href="https://www.linkedin.com/in/lalit-chamadiya-652310307/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <i class="fab fa-linkedin-in"></i> Lalit Chamadiya on LinkedIn
                         </a>
-                        <a href="{% url 'portfolio:contact' %}" class="btn-nav" style="padding: 0.6rem 1.2rem; display: inline-flex; align-items: center;">
-                            Contact Lalit Chamadiya &rsaquo;
+                        <a href="{% url 'portfolio:contact' %}" class="btn btn-outline">
+                            <i class="fas fa-envelope"></i> Contact Lalit Chamadiya
                         </a>
                     </div>
                 </section>
@@ -211,17 +228,21 @@
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="container text-center">
-            <p>&copy; 2026 <strong>Lalit Chamadiya — Python &amp; Django Developer</strong> | Official Website</p>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
-                <a href="{% url 'portfolio:index' %}" style="color: var(--text-muted);">Home</a> &bull;
-                <a href="{% url 'portfolio:about' %}" style="color: var(--text-muted);">About Lalit Chamadiya</a> &bull;
-                <a href="{% url 'portfolio:articles_index' %}" style="color: var(--text-muted);">Technical Articles</a> &bull;
-                <a href="{% url 'portfolio:contact' %}" style="color: var(--text-muted);">Contact</a> &bull;
-                <a href="{% url 'portfolio:sitemap_xml' %}" style="color: var(--text-muted);">Sitemap</a>
-            </p>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="{{ profile.github_url }}" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="{{ profile.linkedin_url }}" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:{{ profile.email }}" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p class="copyright">&copy; 2026 <strong>Lalit Chamadiya — Python &amp; Django Developer</strong> | Official Website. All rights reserved.</p>
+            </div>
         </div>
     </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static 'portfolio/js/main.js' %}"></script>
 </body>
 </html>
