@@ -94,12 +94,14 @@ h1, h2, h3, h4, h5, h6 {
 .gradient-text {
   background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 50%, var(--accent-cyan) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-alt {
   background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-teal) 50%, var(--primary-light) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -985,12 +987,45 @@ footer {
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
   .nav-links {
     display: none;
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+    width: 100%;
+    background: rgba(10, 15, 26, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    flex-direction: column;
+    gap: 1.2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  }
+
+  .nav-links.active {
+    display: flex;
+    animation: fadeIn 0.3s ease forward;
   }
 
   .nav-toggle {
     display: block;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.35rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
   }
 
   .hero-title {
@@ -1013,3 +1048,4 @@ footer {
     left: 0;
   }
 }
+
