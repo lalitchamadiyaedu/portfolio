@@ -20,17 +20,37 @@ import os, secrets
 from dotenv import load_dotenv
 import dj_database_url
 load_dotenv(BASE_DIR / ".env")
-DEBUG = os.getenv("DEBUG", "0") == "1"
-SECRET_KEY = os.environ.get("SECRET_KEY") or (secrets.token_urlsafe(60) if DEBUG else "")
-if not SECRET_KEY:
-    raise RuntimeError("Set SECRET_KEY in .env or use python setup_local.py for development.")
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS","localhost,127.0.0.1,[::1]").split(",")
-CSRF_TRUSTED_ORIGINS = list(filter(None, os.getenv("CSRF_TRUSTED_ORIGINS","").split(",")))
+ON_VERCEL = os.getenv("VERCEL") == "1"
+DEBUG = not ON_VERCEL and os.getenv("DEBUG", "0") == "1"
+SECRET_KEY = os.getenv("SECRET_KEY") or os.getenv("DJANGO_SECRET_KEY")
+DATABASE_URL = os.getenv("DATABASE_URL")
+if DEBUG:
+    SECRET_KEY = SECRET_KEY or secrets.token_urlsafe(60)
+else:
+    missing = [name for name, value in (
+        ("SECRET_KEY", SECRET_KEY), ("DATABASE_URL", DATABASE_URL)
+    ) if not value]
+    if missing:
+        raise RuntimeError("Missing deployment environment variables: " + ", ".join(missing))
+
+def env_list(name, default=""):
+    return [part.strip() for part in os.getenv(name, default).split(",") if part.strip()]
+
+ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "" if ON_VERCEL else "localhost,127.0.0.1,[::1]")
+CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+if ON_VERCEL:
+    # Use exact deployment domains. Never trust all *.vercel.app hosts.
+    for variable in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        host = os.getenv(variable)
+        if host and host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(host)
+    if os.getenv("VERCEL_ENV") == "production":
+        ALLOWED_HOSTS.extend(["lalitchamadiya.dev", "www.lalitchamadiya.dev"])
 if not DEBUG:
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
     SECURE_SSL_REDIRECT = True
     SECURE_HSTS_SECONDS = 3600
-    if os.getenv("TRUST_PROXY") == "1":
+    if ON_VERCEL or os.getenv("TRUST_PROXY") == "1":
         SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 INSTALLED_APPS = [
     'portfolio',
@@ -76,8 +96,6 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-if not DEBUG and not os.getenv('DATABASE_URL'):
-    raise RuntimeError('Production requires DATABASE_URL')
 DATABASES = {'default': dj_database_url.config(default='sqlite:///' + str(BASE_DIR / 'db.sqlite3'), conn_max_age=0)}
 if DATABASES['default']['ENGINE'].endswith('postgresql'):
     DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
@@ -116,7 +134,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
