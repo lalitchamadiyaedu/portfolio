@@ -1,44 +1,30 @@
 from django.contrib import admin
-from .models import Profile, Education, Skill, Project, Achievement, ContactMessage, Article
+from .models import Profile, Project, Skill, Education, Certificate, Message
 
+admin.site.site_header='Lalit Studio · Portfolio'
+admin.site.site_title='Portfolio'
+admin.site.index_title='Dashboard'
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ('full_name', 'email', 'phone', 'location')
+    def has_add_permission(self,request):
+        return not Profile.objects.exists() and super().has_add_permission(request)
+    def has_delete_permission(self,request,obj=None): return False
 
-@admin.register(Education)
-class EducationAdmin(admin.ModelAdmin):
-    list_display = ('degree', 'institution', 'year', 'order')
-    list_editable = ('order',)
+@admin.register(Project,Skill,Education,Certificate)
+class ContentAdmin(admin.ModelAdmin):
+    list_display=['title','position','published']
+    list_editable=['position','published']
+    list_filter=['published']
+    search_fields=['title']
+    save_on_top=True
+    def get_list_display(self,request):
+        return ['title','proficiency','position','published'] if self.model==Skill else self.list_display
 
-@admin.register(Skill)
-class SkillAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'proficiency', 'is_featured', 'order')
-    list_filter = ('category', 'is_featured')
-    list_editable = ('proficiency', 'is_featured', 'order')
-
-@admin.register(Project)
-class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'is_featured', 'order', 'created_at')
-    list_filter = ('category', 'is_featured')
-    list_editable = ('is_featured', 'order')
-    prepopulated_fields = {'slug': ('title',)}
-
-@admin.register(Article)
-class ArticleAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'reading_time_minutes', 'is_published', 'published_at')
-    list_filter = ('category', 'is_published')
-    list_editable = ('is_published',)
-    prepopulated_fields = {'slug': ('title',)}
-
-@admin.register(Achievement)
-class AchievementAdmin(admin.ModelAdmin):
-    list_display = ('title', 'issuer', 'date_or_year', 'order')
-    list_editable = ('order',)
-
-@admin.register(ContactMessage)
-class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ('name', 'email', 'subject', 'submitted_at', 'is_read')
-    list_filter = ('is_read', 'submitted_at')
-    readonly_fields = ('name', 'email', 'subject', 'message', 'submitted_at')
-    list_editable = ('is_read',)
-
+@admin.register(Message)
+class MessageAdmin(admin.ModelAdmin):
+    list_display=['name','email','received','read']
+    list_editable=['read']
+    readonly_fields=['name','email','received','message']
+    list_filter=['read','received']
+    search_fields=['name','email','message']
+    def has_add_permission(self,request): return False

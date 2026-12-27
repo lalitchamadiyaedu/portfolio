@@ -1,171 +1,82 @@
 from django.db import models
-from django.urls import reverse
+from django.core.validators import MaxValueValidator, FileExtensionValidator
+from django.core.exceptions import ValidationError
+
+def size_limit(file):
+    if file.size > 5 * 1024**2:
+        raise ValidationError("Maximum file size is 5 MB.")
+
+def document(file):
+    size_limit(file)
+    if file.name.lower().endswith('.pdf'):
+        file.open()
+        ok = file.read(5) == b'%PDF-'
+        file.seek(0)
+        if not ok:
+            raise ValidationError('Choose a valid PDF.')
+
+images=[size_limit,FileExtensionValidator(['jpg','jpeg','webp','png'])]
+pdf=[document,FileExtensionValidator(['pdf'])]
 
 class Profile(models.Model):
-    full_name = models.CharField(max_length=100, default="Lalit Chamadiya")
-    tagline = models.CharField(max_length=200, default="MCA Student & Python/Django Web Developer")
-    bio = models.TextField(help_text="Career Objective / Bio")
-    email = models.EmailField(default="lalitchamadiya9@gmail.com")
-    phone = models.CharField(max_length=20, default="+91 93274 31562")
-    location = models.CharField(max_length=150, default="Chuda (Sorath), Ta-Bhesan, Dist-Junagadh, Gujarat")
-    resume_file = models.FileField(upload_to="resume/", blank=True, null=True)
-    github_url = models.URLField(blank=True, default="https://github.com/lalitchamadiya")
-    linkedin_url = models.URLField(blank=True, default="https://www.linkedin.com/in/lalit-chamadiya-652310307/")
-    profile_image = models.ImageField(upload_to="profile/", blank=True, null=True)
+    name=models.CharField(max_length=65)
+    role=models.CharField(max_length=75)
+    introduction=models.CharField(max_length=220)
+    bio=models.TextField(max_length=1200)
+    location=models.CharField(max_length=80)
+    email=models.EmailField()
+    phone=models.CharField(max_length=30,blank=True)
+    github=models.URLField(blank=True)
+    linkedin=models.URLField(blank=True)
+    articles=models.URLField(blank=True)
+    photo=models.ImageField(upload_to='portraits/',blank=True,validators=images)
+    resume=models.FileField(upload_to='resumes/',blank=True,validators=pdf)
+    def __str__(self): return self.name
 
+class Ordered(models.Model):
+    position=models.PositiveIntegerField(default=10, help_text='Lower numbers appear first.')
+    published=models.BooleanField(default=True)
     class Meta:
-        verbose_name = "Profile Information"
-        verbose_name_plural = "Profile Information"
+        abstract=True
+        ordering=['position','pk']
+    def __str__(self): return self.title
 
-    def __str__(self):
-        return self.full_name
+class Project(Ordered):
+    title=models.CharField(max_length=110)
+    key_label=models.CharField(max_length=8,blank=True,help_text='Optional short label for the 3D key.')
+    description=models.TextField(max_length=1800)
+    technologies=models.CharField(max_length=180)
+    image=models.ImageField(upload_to='projects/',blank=True,validators=images)
+    live_url=models.URLField(blank=True)
+    github_url=models.URLField(blank=True)
+    filename=models.CharField(max_length=70,blank=True)
+    code=models.TextField(blank=True,help_text='Public example only. Never include secrets.')
+    output=models.TextField(blank=True)
 
+class Skill(Ordered):
+    title=models.CharField(max_length=60)
+    proficiency=models.PositiveSmallIntegerField(null=True,blank=True,validators=[MaxValueValidator(100)],help_text='Optional percentage from 0 to 100.')
 
-class Education(models.Model):
-    year = models.CharField(max_length=20, help_text="e.g. 2025 or 2022 - 2025")
-    degree = models.CharField(max_length=100, help_text="e.g. MCA (Pursuing), BCA, HSC, SSC")
-    institution = models.CharField(max_length=150, help_text="School or University Name")
-    description = models.TextField(blank=True, help_text="Details about coursework or achievements")
-    order = models.PositiveIntegerField(default=0)
+class Education(Ordered):
+    title=models.CharField(max_length=120)
+    institution=models.CharField(max_length=100)
+    years=models.CharField(max_length=40)
+    class Meta(Ordered.Meta):
+        verbose_name_plural='Education'
 
+class Certificate(Ordered):
+    title=models.CharField(max_length=130)
+    issuer=models.CharField(max_length=120,blank=True)
+    year=models.CharField(max_length=20,blank=True)
+    file=models.FileField(upload_to='certificates/',blank=True,validators=[document,FileExtensionValidator(['pdf','png','jpg','jpeg'])])
+    url=models.URLField(blank=True)
+
+class Message(models.Model):
+    name=models.CharField(max_length=90)
+    email=models.EmailField()
+    message=models.TextField(max_length=3000)
+    received=models.DateTimeField(auto_now_add=True)
+    read=models.BooleanField(default=False)
     class Meta:
-        ordering = ['order', '-id']
-        verbose_name = "Education History"
-        verbose_name_plural = "Education History"
-
-    def __str__(self):
-        return f"{self.degree} - {self.institution}"
-
-
-class Skill(models.Model):
-    CATEGORY_CHOICES = [
-        ('backend', 'Backend Development'),
-        ('frontend', 'Frontend Development'),
-        ('database', 'Database & Management'),
-        ('tools', 'Design & Tools'),
-    ]
-
-    name = models.CharField(max_length=50)
-    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='backend')
-    proficiency = models.PositiveIntegerField(default=85, help_text="Percentage 1 - 100")
-    icon_class = models.CharField(max_length=50, default="fa-code", help_text="FontAwesome icon class e.g. fab fa-python")
-    is_featured = models.BooleanField(default=True)
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order', 'name']
-
-    def __str__(self):
-        return f"{self.name} ({self.get_category_display()})"
-
-
-class Project(models.Model):
-    CATEGORY_CHOICES = [
-        ('web_app', 'Django Web Applications'),
-        ('system', 'Management Systems'),
-        ('static', 'Responsive Websites'),
-    ]
-
-    title = models.CharField(max_length=150)
-    slug = models.SlugField(unique=True, blank=True)
-    short_description = models.CharField(max_length=300)
-    full_description = models.TextField()
-    tech_stack = models.CharField(max_length=200, help_text="Comma separated technologies e.g. Python, Django, HTML, CSS, JavaScript, MySQL")
-    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='web_app')
-    image = models.ImageField(upload_to="projects/", blank=True, null=True)
-    live_url = models.URLField(blank=True, null=True)
-    github_url = models.URLField(blank=True, null=True)
-    is_featured = models.BooleanField(default=True)
-    order = models.PositiveIntegerField(default=0)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    # SEO & Rich Detail Content Fields
-    meta_title = models.CharField(max_length=150, blank=True, help_text="SEO Title Tag for Project Page")
-    meta_description = models.CharField(max_length=300, blank=True, help_text="SEO Meta Description")
-    problem_statement = models.TextField(blank=True, help_text="Problem statement & requirements")
-    key_features = models.TextField(blank=True, help_text="Key system features & functionalities")
-    architecture_notes = models.TextField(blank=True, help_text="Architecture & database design notes")
-    challenges_solved = models.TextField(blank=True, help_text="Engineering challenges solved")
-    results_outcomes = models.TextField(blank=True, help_text="Results achieved & performance metrics")
-
-    class Meta:
-        ordering = ['order', '-created_at']
-
-    def __str__(self):
-        return self.title
-
-    def get_absolute_url(self):
-        if self.live_url:
-            return self.live_url
-        if self.github_url:
-            return self.github_url
-        return reverse('portfolio:index') + '#projects'
-
-    def tech_list(self):
-        return [t.strip() for t in self.tech_stack.split(',') if t.strip()]
-
-    def features_as_list(self):
-        if not self.key_features:
-            return []
-        return [f.strip() for f in self.key_features.split('\n') if f.strip()]
-
-
-
-class Achievement(models.Model):
-    title = models.CharField(max_length=150)
-    issuer = models.CharField(max_length=150, help_text="Issuing body or event name")
-    description = models.TextField()
-    date_or_year = models.CharField(max_length=50, blank=True)
-    certificate_link = models.URLField(blank=True, null=True)
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order', '-id']
-
-    def __str__(self):
-        return self.title
-
-
-class ContactMessage(models.Model):
-    name = models.CharField(max_length=100)
-    email = models.EmailField()
-    subject = models.CharField(max_length=200)
-    message = models.TextField()
-    submitted_at = models.DateTimeField(auto_now_add=True)
-    is_read = models.BooleanField(default=False)
-
-    class Meta:
-        ordering = ['-submitted_at']
-
-    def __str__(self):
-        return f"Message from {self.name} - {self.subject}"
-
-
-class Article(models.Model):
-    title = models.CharField(max_length=200)
-    slug = models.SlugField(unique=True, blank=True)
-    meta_title = models.CharField(max_length=150, blank=True, help_text="SEO Title Tag")
-    meta_description = models.CharField(max_length=300, blank=True, help_text="SEO Meta Description")
-    summary = models.TextField(help_text="Short summary for article list")
-    content = models.TextField(help_text="Full markdown or HTML article content")
-    category = models.CharField(max_length=50, default="Python & Django")
-    reading_time_minutes = models.PositiveIntegerField(default=5)
-    tech_tags = models.CharField(max_length=200, help_text="Comma-separated tags e.g. Python, Django, Security, ORM")
-    is_published = models.BooleanField(default=True)
-    published_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        ordering = ['-published_at']
-        verbose_name = "Technical Article"
-        verbose_name_plural = "Technical Articles"
-
-    def __str__(self):
-        return self.title
-
-    def get_absolute_url(self):
-        return reverse('portfolio:index') + '#articles'
-
-    def tags_list(self):
-        return [t.strip() for t in self.tech_tags.split(',') if t.strip()]
-
+        ordering=['-received']
+    def __str__(self): return self.name
